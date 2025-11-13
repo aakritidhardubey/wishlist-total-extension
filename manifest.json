@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Wishlist Total - Nykaa & Myntra",
+  "version": "1.0.0",
+  "description": "Instantly calculate the total value of items in your Nykaa and Myntra wishlist. See your wishlist total with one click!",
+  "author": "Aakriti Dhar Dubey",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.nykaa.com/*",
+    "https://www.myntra.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Calculate Wishlist Total",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.nykaa.com/*"],
+      "js": ["nykaa.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.myntra.com/*"],
+      "js": ["myntra.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
